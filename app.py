@@ -82,3 +82,14 @@ def thanh_toan(tien_khach_dua):
             bang_mon[ma_mon]["con_lai"] -= sl
     gio_hang.clear()
     return tien_khach_dua - tong_phai_tra
+
+if __name__ == "__main__":
+    print("=== Test Tính năng 3: Thanh toán ===")
+    print("Thanh toán khi giỏ trống:", thanh_toan(100000))  
+    them_vao_gio("M01", 2) 
+    print("Khách đưa thiếu tiền (20000):", thanh_toan(20000)) 
+    print("Giỏ hàng sau khi thiếu tiền:", gio_hang)  
+
+    print("Khách đưa 50000 -> Tiền thừa:", thanh_toan(50000))  
+    print("Giỏ hàng sau thanh toán:", gio_hang)  
+    print("Số lượng M01 còn lại:", mon[0]["con_lai"])  
