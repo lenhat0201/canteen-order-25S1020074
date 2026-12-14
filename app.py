@@ -31,3 +31,11 @@ def them_vao_gio(ma_mon, so_luong):
             gio_hang[ma_mon] = so_luong_moi
             return True
     return False
+
+if __name__ == "__main__":
+    print("=== Test Tính năng 1: Thêm vào giỏ ===")
+    print("Thêm 2 Bánh mì (M01):", them_vao_gio("M01", 2))         
+    print("Cộng thêm 3 Bánh mì (M01):", them_vao_gio("M01", 3))     
+    print("Thêm vượt quá tồn kho (M02 - còn 5):", them_vao_gio("M02", 6))  
+    print("Thêm món không tồn tại (M99):", them_vao_gio("M99", 1))  
+    print("Giỏ hàng hiện tại:", gio_hang)
