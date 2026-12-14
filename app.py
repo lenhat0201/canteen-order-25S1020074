@@ -65,3 +65,31 @@ if __name__ == "__main__":
     them_vao_gio("M03", 3)  # 3 * 5000 = 15000
     tong = xem_gio_hang()
     print("Tổng tiền các món (chưa gồm phí đóng gói):", tong)
+
+def thanh_toan(tien_khach_dua):
+    if not gio_hang:
+        return -1
+    tong_tien_mon = 0
+    bang_mon = {item["ma"]: item for item in mon}
+    for ma_mon, sl in gio_hang.items():
+        if ma_mon in bang_mon:
+            tong_tien_mon += bang_mon[ma_mon]["gia"] * sl
+    tong_phai_tra = tong_tien_mon + PHI_DONG_GOI
+    if tien_khach_dua < tong_phai_tra:
+        return -1
+    for ma_mon, sl in gio_hang.items():
+        if ma_mon in bang_mon:
+            bang_mon[ma_mon]["con_lai"] -= sl
+    gio_hang.clear()
+    return tien_khach_dua - tong_phai_tra
+
+if __name__ == "__main__":
+    print("=== Test Tính năng 3: Thanh toán ===")
+    print("Thanh toán khi giỏ trống:", thanh_toan(100000))  
+    them_vao_gio("M01", 2) 
+    print("Khách đưa thiếu tiền (20000):", thanh_toan(20000)) 
+    print("Giỏ hàng sau khi thiếu tiền:", gio_hang)  
+
+    print("Khách đưa 50000 -> Tiền thừa:", thanh_toan(50000))  
+    print("Giỏ hàng sau thanh toán:", gio_hang)  
+    print("Số lượng M01 còn lại:", mon[0]["con_lai"])  
