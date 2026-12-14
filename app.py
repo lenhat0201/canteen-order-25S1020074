@@ -65,3 +65,20 @@ if __name__ == "__main__":
     them_vao_gio("M03", 3)  # 3 * 5000 = 15000
     tong = xem_gio_hang()
     print("Tổng tiền các món (chưa gồm phí đóng gói):", tong)
+
+def thanh_toan(tien_khach_dua):
+    if not gio_hang:
+        return -1
+    tong_tien_mon = 0
+    bang_mon = {item["ma"]: item for item in mon}
+    for ma_mon, sl in gio_hang.items():
+        if ma_mon in bang_mon:
+            tong_tien_mon += bang_mon[ma_mon]["gia"] * sl
+    tong_phai_tra = tong_tien_mon + PHI_DONG_GOI
+    if tien_khach_dua < tong_phai_tra:
+        return -1
+    for ma_mon, sl in gio_hang.items():
+        if ma_mon in bang_mon:
+            bang_mon[ma_mon]["con_lai"] -= sl
+    gio_hang.clear()
+    return tien_khach_dua - tong_phai_tra
