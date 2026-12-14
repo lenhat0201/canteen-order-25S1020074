@@ -52,3 +52,16 @@ def xem_gio_hang():
             tong_tien += thanh_tien
             print(f"- {ten}: SL {sl}, Thành tiền {thanh_tien}")
     return tong_tien
+
+def thanh_toan(tien_khach_dua):
+    pass
+
+
+if __name__ == "__main__":
+    print("=== Test Tính năng 2: Xem giỏ hàng ===")
+    print("Giỏ trống -> Tổng tiền:", xem_gio_hang())  # Mong đợi: 0
+
+    them_vao_gio("M01", 2)  # 2 * 15000 = 30000
+    them_vao_gio("M03", 3)  # 3 * 5000 = 15000
+    tong = xem_gio_hang()
+    print("Tổng tiền các món (chưa gồm phí đóng gói):", tong)
